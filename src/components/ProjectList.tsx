@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assetUrl';
 import { useState } from 'react';
 import { ArrowUpRight, Clock, Image as ImageIcon } from 'lucide-react';
 import type { ProjectArticle } from '../types/portfolio';
@@ -24,7 +25,7 @@ function CardThumbnail({
     <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-[#0D1117] sm:h-28 sm:w-28">
       {src && !error ? (
         <img
-          src={src}
+          src={assetUrl(src)}
           alt={alt}
           onError={() => setError(true)}
           loading="lazy"

@@ -4,104 +4,74 @@ export const ARTICLES: ProjectArticle[] = [
   {
     id: 'ecogestum',
     category: 'projets-tech',
+    date: '2025 · SAÉ S2 / S3',
     title: 'ÉcoGestUM — Plateforme universitaire de réemploi et recyclage',
     subtitle:
       'Conception complète et développement web MVC d’une application de mutualisation d’objets entre les campus de Laval et du Mans.',
-    date: '2025 · SAÉ S2 / S3',
+    coverImage: '/projects/ecogestum/accueil.png',
     tags: ['PHP', 'MySQL', 'JavaScript', 'MVC', 'UML / MERISE', 'Gestion de projet'],
-    pdfUrl: '/projects/ecogestum/cdc-ecogestum.pdf',
-    sections: [
+    pdfs: [
       {
-        heading: 'Contexte et objectifs du projet',
-        paragraphs: [
-          'Réalisé en équipe de trois étudiants (Bastien Delaunay, Kélyan Guilbert et Tom Gaudin) dans le cadre des SAÉ de gestion de projet et de développement web, ÉcoGestUM répond à un besoin concret de Le Mans Université : faciliter le tri, le don et la réutilisation du matériel informatique, mobilier et pédagogique entre les campus de Laval et du Mans.',
-          'La plateforme met en relation les détenteurs et demandeurs d’équipements via un système d’offres, de demandes et d’événements de collecte, tout en offrant un suivi statistique de l’impact environnemental.',
-        ],
+        label: 'Cahier des charges (PDF)',
+        url: '/projects/ecogestum/cdc-ecogestum.pdf',
       },
       {
-        heading: 'Cahier des charges et ingénierie des exigences',
+        label: 'Diaporama de présentation (PDF)',
+        url: '/projects/ecogestum/diapo-ecogestum.pdf',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Contexte et cadrage du projet',
         paragraphs: [
-          'Avant toute ligne de code, nous avons rédigé un cahier des charges complet de 136 pages structuré selon la recommandation IEEE 830. Cette phase d’analyse a permis de cadrer précisément le périmètre fonctionnel et les contraintes techniques :',
-        ],
-        bullets: [
-          'Modélisation de 9 profils utilisateurs hiérarchisés par héritage UML (Visiteur, Utilisateur connecté, Étudiant, Enseignant, Bureau des associations, Responsable de service, Chef de département, Directeur de composante, Présidence et Administrateur).',
-          'Spécification détaillée de 40 fonctions générales (FG001 à FG040) avec fiches d’entrées/sorties, conditions de déclenchement et cas d’erreur.',
-          'Planification et pilotage via diagrammes de Gantt et PERT, analyse QQOQCP, diagramme d’Ishikawa, matrice de criticité des risques (RGPD, sécurité OWASP, accessibilité RGAA) et étude financière prévisionnelle.',
+          'Réalisé en équipe dans le cadre des SAÉ des semestres 2 et 3, ÉcoGestUM est une plateforme web dédiée au réemploi, au don et à la mutualisation de matériel informatique et pédagogique entre les campus de Laval et du Mans de Le Mans Université.',
+          'Le projet a débuté par une phase complète d’ingénierie des besoins et de gestion de projet formalisée dans un cahier des charges de 136 pages (norme IEEE 830) : cadrage QQOQCP, diagramme d’Ishikawa, étude de criticité, analyse financière, tableau d’antériorité, réseau PERT et diagramme de GANTT.',
         ],
         images: [
           {
-            src: '/projects/ecogestum/sommaire.png',
-            caption: 'Structure du cahier des charges (norme IEEE 830)',
-          },
-          {
-            src: '/projects/ecogestum/schemanav.png',
-            caption: 'Diagramme des domaines utilisateurs et navigation',
+            src: '/projects/ecogestum/gantt.png',
+            caption:
+              'Diagramme de GANTT du projet ÉcoGestUM : planification des phases d’analyse, de conception et de maquettage',
           },
         ],
       },
       {
-        heading: 'Maquettage et intégration dans l’écosystème ENT',
+        heading: 'Conception graphique et ergonomie',
         paragraphs: [
-          'Afin de garantir une prise en main immédiate par la communauté universitaire, les maquettes ont été conçues dans la continuité graphique de l’ENT « Campus & Moi » et d’UMTICE (codes couleurs bleu et orange, accès direct depuis la rubrique Mes Services Numériques).',
-          'L’interface distingue clairement par un code couleur les trois types de publications sur le fil d’accueil : Offre, Demande et Événement.',
+          'L’interface a été maquetée dans la continuité de l’Environnement Numérique de Travail (ENT) de Le Mans Université afin de faciliter l’adoption par les étudiants, enseignants et personnels.',
+          'La navigation s’articule autour des différentes catégories d’annonces (Offres, Demandes, Événements) et d’un espace personnalisé regroupant les favoris ainsi qu’une carte interactive des campus.',
         ],
         images: [
           {
             src: '/projects/ecogestum/accueil.png',
-            caption: 'Maquette de la page d’accueil et du fil d’annonces',
-          },
-          {
-            src: '/projects/ecogestum/publier.png',
-            caption: 'Maquette du formulaire de publication d’offre',
+            caption:
+              'Maquette de la page d’accueil d’ÉcoGestUM avec filtrage des annonces, accès à la carte interactive et publication',
           },
         ],
       },
       {
-        heading: 'Modélisation et base de données relationnelle',
+        heading: 'Modélisation de la base de données (MERISE)',
         paragraphs: [
-          'La persistance repose sur une base de données relationnelle MySQL conçue via la méthode MERISE (MCD puis MLD normalisé). Elle gère l’unicité des objets recyclables, leurs statuts d’évolution (en attente, disponible, réservé, réutilisé), la messagerie et la traçabilité des actions.',
+          'La structure des données a été conçue selon la méthode MERISE afin de supporter la gestion de neuf profils utilisateurs et des droits associés aux structures universitaires.',
+          'Le Modèle Logique de Données (MLD) s’organise autour des entités principales UTILISATEUR, ANNONCE et MESSAGE, complétées par les tables ARCHIVE, SIGNALEMENT, STRUCTURE et ROLE pour assurer la modération, le suivi des échanges et l’archivage.',
         ],
         images: [
           {
             src: '/projects/ecogestum/mld.png',
-            caption: 'Modèle Logique de Données (MLD) de l’application',
-          },
-          {
-            src: '/projects/ecogestum/bdd.png',
-            caption: 'Implémentation des tables sous MySQL',
+            caption:
+              'Modèle Logique de Données (MLD) relationnel de la base MySQL d’ÉcoGestUM',
           },
         ],
       },
       {
-        heading: 'Développement de l’application (Architecture MVC)',
+        heading: 'Développement web et fonctionnalités',
         paragraphs: [
-          'L’application a été développée en PHP, HTML/CSS, JavaScript et SQL suivant une architecture Modèle-Vue-Contrôleur (MVC) pour séparer l’accès aux données, la logique métier et le rendu.',
-          'Sur la phase de réalisation, j’ai plus particulièrement pris en charge la couche d’accès à la base de données, la structure générale de l’application, l’intégration de la carte interactive des points de collecte sur les campus ainsi que le cycle complet de publication et de modification des annonces.',
+          'L’application repose sur une architecture MVC en PHP, MySQL et JavaScript permettant le déploiement des fonctionnalités clés définies au cahier des charges :',
         ],
-        images: [
-          {
-            src: '/projects/ecogestum/accueilvrai.png',
-            caption: 'Rendu final de la page d’accueil développée',
-          },
-          {
-            src: '/projects/ecogestum/carte2.png',
-            caption: 'Carte interactive des points de collecte et campus',
-          },
-          {
-            src: '/projects/ecogestum/publierdemande.png',
-            caption: 'Interface de création d’une demande ou offre',
-          },
-          {
-            src: '/projects/ecogestum/modifier.png',
-            caption: 'Contrôleur et vue de modification d’annonce',
-          },
-        ],
-      },
-      {
-        heading: 'Bilan et compétences mobilisées',
-        paragraphs: [
-          'Ce projet fil rouge m’a permis de relier l’ensemble du cycle de vie logiciel : recueillir un besoin client complexe auprès de multiples acteurs, formaliser des spécifications rigoureuses, concevoir une base relationnelle cohérente puis livrer une application web interactive en équipe.',
-          'Il illustre directement les compétences C1 (Réaliser), C4 (Gérer des données), C5 (Conduire un projet) et C6 (Collaborer au sein d’une équipe informatique).',
+        bullets: [
+          'Gestion complète des annonces (création d’offres, de demandes et d’événements, recherche multicritères, pagination et mise en favoris).',
+          'Messagerie interne entre membres de la communauté universitaire et système de signalement ou d’archivage des annonces.',
+          'Carte interactive localisant les points de dépôt, de collecte et de recyclage sur les campus du Mans et de Laval.',
         ],
       },
     ],
@@ -113,14 +83,30 @@ export const ARTICLES: ProjectArticle[] = [
     title: 'Site web de l’ADIIL — Diagnostic et amélioration d’une application web existante',
     subtitle:
       'Audit fonctionnel, correction de bugs et développement de nouvelles fonctionnalités sur l’application web du Bureau des Étudiants (SAÉ S4).',
+    coverImage: '/projects/adiil/logo.png',
     tags: ['PHP', 'MySQL / MySQLi', 'JavaScript', 'HTML / CSS', 'API REST'],
-    pdfUrl: '/projects/adiil/rapport-adiil.pdf',
+    pdfs: [
+      {
+        label: 'Rapport d’améliorations (PDF)',
+        url: '/projects/adiil/rapport-ameliorations.pdf',
+      },
+      {
+        label: 'Rapport ergonomie et fonctionnel (PDF)',
+        url: '/projects/adiil/rapport-ergonomie.pdf',
+      },
+    ],
     sections: [
       {
         heading: 'Contexte et objectifs du projet',
         paragraphs: [
           'Réalisé en équipe de trois étudiants dans le cadre de la SAÉ du semestre 4, ce projet consistait à réaliser un audit complet puis une refonte fonctionnelle du site web du Bureau des Étudiants (ADIIL).',
           'L’objectif était d’analyser l’existant, de corriger les dysfonctionnements identifiés et d’intégrer de nouvelles fonctionnalités attendues par les utilisateurs.',
+        ],
+        images: [
+          {
+            src: '/projects/adiil/adiil.png',
+            caption: 'Page d’accueil de l’application web du Bureau des Étudiants (ADIIL)',
+          },
         ],
       },
       {
@@ -170,6 +156,7 @@ export const ARTICLES: ProjectArticle[] = [
     title: 'Poste de développement Linux — Installation, configuration et documentation',
     subtitle:
       'Création d’un environnement de développement complet et reproductible sous machine virtuelle Ubuntu (SAÉ 1.03).',
+    coverImage: '/projects/poste-dev-linux/Ubuntu-Emblem.png',
     tags: ['Linux (Ubuntu)', 'VirtualBox', 'Bash', 'Java / JavaFX', 'C / C++', 'NASM / Vim'],
     pdfs: [
       {
@@ -193,6 +180,12 @@ export const ARTICLES: ProjectArticle[] = [
         heading: 'Virtualisation et configuration système',
         paragraphs: [
           'Nous avons déployé une machine virtuelle sous Ubuntu 24.04 LTS avec Oracle VirtualBox en configurant les ressources matérielles (allocation RAM et CPU, création du disque virtuel) ainsi que la gestion des utilisateurs et des groupes (root et info avec configuration des droits sudoers).',
+        ],
+        images: [
+          {
+            src: '/projects/poste-dev-linux/Accueil-Ubuntu.png',
+            caption: 'Premier démarrage et assistant de configuration de la machine virtuelle Ubuntu 24.04.1 LTS',
+          },
         ],
       },
       {
@@ -226,15 +219,26 @@ export const ARTICLES: ProjectArticle[] = [
     title: 'Timeline : Histoire de l’Informatique — Jeu éducatif en JavaFX',
     subtitle:
       'Conception et développement en équipe d’une application de bureau adaptée du jeu de société Timeline (SAÉ 2.01).',
+    coverImage: '/projects/timeline-informatique/Logo-timeline.png',
     tags: ['Java', 'JavaFX', 'FXML / CSS', 'JSON (Jackson)', 'Sérialisation', 'Git'],
-    pdfUrl: '/projects/timeline-informatique/rapport.pdf',
-
+    pdfs: [
+      {
+        label: 'Rapport Fonctionnel (PDF)',
+        url: '/projects/timeline-informatique/rapport.pdf',
+      }
+    ],
     sections: [
       {
         heading: 'Contexte et objectifs du projet',
         paragraphs: [
           'Réalisé en équipe de quatre étudiants dans le cadre de la SAÉ 2.01, ce projet consistait à concevoir et développer une application de bureau éducative adaptée du jeu de société Timeline, sur le thème de l’histoire de l’informatique.',
           'L’application propose deux modes de jeu en local : un mode 1 joueur et un mode 2 joueurs.',
+        ],
+        images: [
+          {
+            src: '/projects/timeline-informatique/Accueil-timeline.png',
+            caption: 'Menu principal de l’application Timeline : lancement d’une partie, reprise de sauvegarde et gestion des decks',
+          },
         ],
       },
       {
@@ -246,6 +250,12 @@ export const ARTICLES: ProjectArticle[] = [
           'La vérification chronologique automatique des cartes posées.',
           'La gestion du score et d’un chronomètre paramétrable.',
           'L’affichage de fiches descriptives détaillées pour chaque carte.',
+        ],
+        images: [
+          {
+            src: '/projects/timeline-informatique/Partie-timeline.png',
+            caption: 'Écran de partie en cours avec frise chronologique, main du joueur, score, chronomètre et sauvegarde',
+          },
         ],
       },
       {
@@ -274,31 +284,54 @@ export const ARTICLES: ProjectArticle[] = [
     title: 'Projet Voyage à Paris — Organisation d’un travail d’équipe',
     subtitle:
       'Pilotage organisationnel, budgétaire et logistique d’une journée culturelle pour 57 participants (SAÉ 2.06).',
+    coverImage: '/projects/voyage-paris/Paris-logo.jpg',
     tags: ['Gestion de projet', 'GANTT / PERT', 'Eisenhower', 'Ishikawa / QQOQCP', 'AMDEC'],
-    pdfUrl: '/projects/voyage-paris/dossier.pdf',
+    pdfs: [
+      {
+        label: 'Dossier de gestion de projet (PDF)',
+        url: '/projects/voyage-paris/dossier-voyage-paris.pdf',
+      },
+      {
+        label: 'Flyer et programme de la journée (PDF)',
+        url: '/projects/voyage-paris/flyer-voyage-paris.pdf',
+      },
+    ],
     sections: [
       {
         heading: 'Contexte et objectifs du projet',
         paragraphs: [
-          'Réalisé dans le cadre de la SAÉ 2.06 au sein d’une équipe de 13 étudiants structurée en 4 pôles, ce projet consistait à simuler le fonctionnement du BDE ADIIL afin d’organiser une journée culturelle à Paris pour 57 participants (étudiants et enseignants).',
+          'Réalisé dans le cadre de la SAÉ 2.06 au sein d’une équipe de 13 étudiants structurée en 4 pôles, ce projet consistait à simuler le fonctionnement du BDE ADIIL afin d’organiser une journée culturelle à Paris pour 57 participants (53 étudiants et 4 accompagnateurs).',
         ],
       },
       {
         heading: 'Organisation d’équipe et planification',
         paragraphs: [
-          'La gestion du projet s’est appuyée sur une cartographie des compétences pour répartir les membres dans les différents pôles. Le pilotage et l’ordonnancement ont été réalisés à l’aide des outils suivants :',
+          'La gestion du projet s’est appuyée sur une cartographie des compétences pour répartir les 13 membres dans quatre pôles dédiés (Gestion des risques et management du BDE, Dessin des graphes, Graphisme et Organisation du voyage), avec une participation directe au pôle Gestion des risques et management.',
+          'Le pilotage et l’ordonnancement ont été réalisés à l’aide des outils suivants :',
         ],
         bullets: [
           'Suivi de l’avancement par matrices d’Eisenhower et réunions de synchronisation toutes les 1h30.',
           'Modélisation des dépendances et du planning via tableaux d’antériorité, diagrammes de GANTT et réseaux PERT.',
+        ],
+        images: [
+          {
+            src: '/projects/voyage-paris/Organisation-bde.png',
+            caption: 'Organigramme de l’équipe projet répartie en quatre pôles opérationnels',
+          },
         ],
       },
       {
         heading: 'Gestion financière, logistique et analyse des risques',
         paragraphs: [],
         bullets: [
-          'Budget et logistique : élaboration d’un budget prévisionnel équilibré (3 028 € de produits pour 2 450 € de charges), planification d’actions de financement BDE, démarchage de transporteurs, rédaction du règlement intérieur et conception de l’itinéraire détaillé en 13 étapes.',
+          'Budget et logistique : élaboration d’un budget prévisionnel équilibré (3 028 € de produits pour 2 450 € de charges), planification d’actions de financement BDE, démarchage de transporteurs, rédaction du règlement intérieur et conception d’un programme complet en 13 étapes (de 4h30 à 23h30) accompagné de son flyer.',
           'Étude des risques : réalisation d’une analyse complète combinant cadrage QQOQCP, diagramme d’Ishikawa et grille AMDEC avec calcul des criticités initiales et finales après actions correctives.',
+        ],
+        images: [
+          {
+            src: '/projects/voyage-paris/QQOQCP-Carte-mentale.png',
+            caption: 'Carte mentale QQOQCP synthétisant le cadrage logistique, humain et budgétaire de la sortie',
+          },
         ],
       },
       {
@@ -309,13 +342,15 @@ export const ARTICLES: ProjectArticle[] = [
       },
     ],
   },
-  {
+ {
     id: 'eyes-on-you',
     category: 'projets-tech',
-    date: 'En cours',
+    date: 'En cours SAÉ S5',
     inProgress: true,
     title: 'Eyes on You',
-    subtitle: 'Projet en réalité virtuelle actuellement en cours de développement.',
+    subtitle:
+      'Gamification d’un logiciel de suivi oculaire pour la reconnaissance des objets dans l’espace',
+    coverImage: '/projects/eyes-on-you/eyes-on-you.png',
     tags: ['C#', 'Unity', 'VR', 'Blender'],
     sections: [],
   },
@@ -594,6 +629,7 @@ export const ARTICLES: ProjectArticle[] = [
     title: 'JDR Manager — Application web de gestion de parties de jeu de rôle',
     subtitle:
       'Application web temps réel développée en React et Firebase pour accompagner le Maître du Jeu et les joueurs durant leurs campagnes.',
+    coverImage: '/projects/jdr-manager/logo-jdr-manager.png',
     tags: ['React', 'Firebase', 'Firestore', 'JavaScript', 'GitHub Pages'],
     repoUrl: 'https://github.com/TomG2253/jdr-manager',
     liveUrl: 'https://tomg2253.github.io/jdr-manager/',
@@ -626,6 +662,13 @@ export const ARTICLES: ProjectArticle[] = [
           'Système d’inventaire sous forme de grille tactique.',
           'Banque de PNJ, suivi des combats et gestion des cartes (Maps).',
         ],
+        images: [
+          {
+            src: '/projects/jdr-manager/jdr-manager.png',
+            caption:
+              'Vue spectateur et suivi en temps réel du groupe : points de vie (PV), mana (PM), bourse et statuts des personnages',
+          },
+        ],
       },
     ],
   },
@@ -636,6 +679,7 @@ export const ARTICLES: ProjectArticle[] = [
     title: 'Codenames-Bot — Bot autonome multi-rôles pour Codenames',
     subtitle:
       'Assistant automatisé en Python pilotant un navigateur via Playwright et l’API Groq pour jouer aux quatre rôles du jeu Codenames.',
+    coverImage: '/projects/codenames-bot/cover-codenames.jpg',
     tags: ['Python', 'Playwright', 'Groq API', 'LLM', 'Automatisation'],
     repoUrl: 'https://github.com/TomG2253/codenames-bot',
     sections: [
@@ -644,6 +688,13 @@ export const ARTICLES: ProjectArticle[] = [
         paragraphs: [
           'Piloté par le script codenames_bot.py, ce bot autonome est conçu pour incarner l’ensemble des quatre rôles d’une partie de Codenames en ligne : Maître-Espion Rouge (SR), Maître-Espion Bleu (SB), Agent Rouge (OR) et Agent Bleu (OB).',
           'Il automatise les interactions sur l’interface web via Playwright et s’appuie sur l’API Groq (modèle gpt-oss-120b) pour analyser le plateau et prendre ses décisions.',
+        ],
+        images: [
+          {
+            src: '/projects/codenames-bot/codenames-plateau.png',
+            caption:
+              'Partie autonome sur Codenames en ligne pilotée par Playwright avec les bots Maître-Espion et Agent des deux équipes',
+          },
         ],
       },
       {
@@ -656,6 +707,13 @@ export const ARTICLES: ProjectArticle[] = [
           'Gestion des indices adverses, stratégie offensive adaptative selon le score et mode « tout pour le tout » en fin de partie.',
           'Protection stricte contre la carte Assassin lors de la génération des indices comme lors de la sélection des mots.',
           'Automatisation de la saisie des indices, du clic sur les cartes avec vérification dans le Game Log et de la validation de fin de tour.',
+        ],
+        images: [
+          {
+            src: '/projects/codenames-bot/codenames-terminal.png',
+            caption:
+              'Journal d’exécution dans le terminal : lecture de la grille, raisonnement stratégique via Groq (gpt-oss-120b) et vérification de sécurité vis-à-vis de l’Assassin',
+          },
         ],
       },
       {

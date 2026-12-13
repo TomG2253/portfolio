@@ -1,6 +1,8 @@
+import { assetUrl } from '../utils/assetUrl';
 import { Download, FileText } from 'lucide-react';
-import { Video } from 'lucide-react';
 import { VideoEmbed } from './VideoEmbed';
+
+const PRESENTATION_YOUTUBE_ID = ''; // Renseigner l'ID YouTube une fois la vidéo publiée
 
 export function PresentationView() {
   return (
@@ -9,42 +11,47 @@ export function PresentationView() {
         <p className="font-mono text-xs uppercase tracking-wider text-sky-400">
           Étudiant en informatique
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-zinc-100">
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-100">
           Tom Gaudin
         </h1>
-        <p className="text-[15px] leading-relaxed text-zinc-400">
-          Étudiant en 3e année de BUT Informatique à l’IUT de Laval, passionné par le développement logiciel, les architectures web et l’intelligence artificielle. Ce portfolio présente mon parcours, mon stage de deuxième année ainsi que mes projets académiques, personnels et musicaux.
+        <p className="text-[15px] leading-relaxed text-slate-400">
+          Étudiant en 3e année de BUT Informatique à l’IUT de Laval. Ce portfolio présente mon parcours, mon stage ainsi que mes projets académiques, personnels et musicaux.
         </p>
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+        <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
           Présentation vidéo
         </h2>
 
-        {/* Emplacement neutre en attendant le tournage */}
-        <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-lg border border-zinc-800 bg-zinc-900/50 text-zinc-500">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-800 bg-zinc-950/60">
-            <Video className="h-5 w-5 text-zinc-400" />
+        {PRESENTATION_YOUTUBE_ID ? (
+          <div className="aspect-video w-full overflow-hidden rounded-lg border border-slate-800 bg-[#0D1117]">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${PRESENTATION_YOUTUBE_ID}`}
+              title="Présentation vidéo — Tom Gaudin"
+              className="h-full w-full"
+              allowFullScreen
+            />
           </div>
-          <p className="font-mono text-xs text-zinc-400">
-            Vidéo de présentation en cours de réalisation
-          </p>
-        </div>
-
-        {/* À décommenter une fois la vidéo publiée sur YouTube :
-        <VideoEmbed
-          youtubeId="TON_ID_YOUTUBE"
-          title="Présentation et fonctionnement du portfolio"
-        />
-        */}
+        ) : (
+          <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-slate-800 bg-[#0D1117]">
+            <img
+              src={assetUrl('/miniature-presentation.png')}
+              alt="Miniature — Présentation Portfolio Tom Gaudin"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+            <span className="absolute bottom-3 right-3 rounded-md border border-slate-700/80 bg-slate-950/85 px-3 py-1.5 font-mono text-xs text-slate-200 backdrop-blur-sm">
+              Vidéo bientôt disponible
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
 }
-
 export function CvView() {
-  const pdfPath = '/cv.pdf';
+  const pdfPath = assetUrl('/cv.pdf');
 
   return (
     <div className="space-y-10">

@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assetUrl';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, Expand, ExternalLink, FileText, X } from 'lucide-react';
@@ -31,7 +32,7 @@ function FigureImage({
         className="group relative cursor-zoom-in overflow-hidden bg-[#0D1117]"
       >
         <img
-          src={image.src}
+          src={assetUrl(image.src)}
           alt={image.caption}
           onError={() => setMissing(true)}
           loading="lazy"
@@ -134,7 +135,7 @@ export function ArticleReader({
               {pdfList.map((pdf, index) => (
                 <a
                   key={index}
-                  href={pdf.url}
+                  href={assetUrl(pdf.url)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 text-sky-400 underline underline-offset-4 hover:text-sky-300"
@@ -267,7 +268,7 @@ export function ArticleReader({
             >
               <div className="flex items-center justify-center overflow-auto bg-[#0D1117]">
                 <img
-                  src={zoomedImage.src}
+                  src={assetUrl(zoomedImage.src)}
                   alt={zoomedImage.caption}
                   className="max-h-[80vh] w-auto max-w-[92vw] object-contain"
                 />
