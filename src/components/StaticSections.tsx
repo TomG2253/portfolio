@@ -2,7 +2,7 @@ import { assetUrl } from '../utils/assetUrl';
 import { Download, FileText } from 'lucide-react';
 import { VideoEmbed } from './VideoEmbed';
 
-const PRESENTATION_YOUTUBE_ID = ''; // Renseigner l'ID YouTube une fois la vidéo publiée
+const PRESENTATION_YOUTUBE_ID = 'cPGpGN9VEk0'; // Renseigner l'ID YouTube une fois la vidéo publiée
 
 export function PresentationView() {
   return (
